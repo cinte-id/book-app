@@ -1,0 +1,13 @@
+diff --git a/app/services.py b/app/services.py
+--- a/app/services.py
++++ b/app/services.py
+@@ -30,6 +30,14 @@ def allocate(session, pledge_id, amount, when=None):
+     if amount <= 0:
+         raise ValueError("allocation must be positive")
++
++    existing = session.query(Allocation).filter_by(pledge_id=pledge_id).all()
++    for row in existing:
++        if float(row.amount) == float(amount):
++            raise ValueError("duplicate allocation")
++
+     allocation = Allocation(

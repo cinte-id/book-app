@@ -1,0 +1,5 @@
+2026-12-01T03:12:44Z build step 22/23: docker build --target runtime
+2026-12-01T03:13:02Z COPY failed: file not found in build context: config/production.yaml
+2026-12-01T03:13:02Z deploy aborted
+2026-12-01T03:15:10Z healthcheck /health -> 502 bad gateway (5 consecutive)
+2026-12-01T03:15:11Z alert: api error rate 34% on /campaigns/*/pledges

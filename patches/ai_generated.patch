@@ -1,0 +1,11 @@
+diff --git a/app/services.py b/app/services.py
+--- a/app/services.py
++++ b/app/services.py
+@@ -30,6 +30,10 @@ def allocate(session, pledge_id, amount, when=None):
+     if amount <= 0:
+         raise ValueError("allocation must be positive")
++
++    pledge.status = "allocated"
++    session.add(pledge)
++
+     allocation = Allocation(

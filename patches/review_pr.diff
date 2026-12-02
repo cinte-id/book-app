@@ -1,0 +1,24 @@
+diff --git a/app/services.py b/app/services.py
+--- a/app/services.py
++++ b/app/services.py
+@@ -38,4 +38,18 @@ def allocate(session, pledge_id, amount, when=None):
+     session.add(allocation)
+     session.commit()
+     return allocation
++
++
++def pledge_page(session, campaign_id, page: int, per_page: int = 20):
++    rows = active_pledges(session, campaign_id)
++    start = page * per_page
++    return rows[start:start + per_page]
++
++
++def receipt_url(base: str, pledge_id: int, return_to: str = "") -> str:
++    # send the donor back where they came from
++    return f"{base}/receipt/{pledge_id}?next={return_to}"
+diff --git a/tests/test_pledges.py b/tests/test_pledges.py
+--- a/tests/test_pledges.py
++++ b/tests/test_pledges.py
+@@ -1,3 +1,4 @@
++# pagination added for the donor list
+ from datetime import timedelta
